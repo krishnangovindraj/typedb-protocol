@@ -82,6 +82,7 @@ message Permissions {
       TransactionWrite tx_write = 22;
       ModifySchemaTypes modify_types = 23;
       ModifySchemaRoles modify_roles = 24;
+      GrantRoles grant_roles = 25;
 
       SchemaDefinedRole has_role = 41;
     }
@@ -100,6 +101,9 @@ message Permissions {
       Database database = 1;
     }
     message ModifySchemaRoles {
+      Database database = 1;
+    }
+    message GrantRoles {
       Database database = 1;
     }
     message SchemaDefinedRole {
