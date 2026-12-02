@@ -12,10 +12,10 @@ import "proto/user.proto";
 message Permissions {
 
   // RPC messages
-  message GrantPermission {
+  message ManagePermissions {
     message Req {
       Grantee grantee = 1;
-      Permission granted = 2;
+      Permission permission = 2;
     }
 
     message Res {}
@@ -31,38 +31,30 @@ message Permissions {
     }
   }
 
-  message ListUserGroups {
-    message Req {}
-    message Res {
-      repeated UserGroup user_group = 1;
+  message ManageRoles {
+    message Req {
+      Grantee grantee = 1;
+      Database database = 2;
+      Role role = 3;
     }
+
+    message Res {}
   }
 
-  message ListUserGroupMembership {
+  message ListRoles {
     message Req {
-      User user = 1;
+      Grantee grantee = 1;
+      Database database = 2;
     }
-    message Res {
-      repeated UserGroup user_group = 1;
-    }
-  }
 
-  message ListUserGroupMembers {
-    message Req {
-      UserGroup user_group = 1;
-    }
     message Res {
-      repeated User user = 1;
+      repeated Role role = 1;
     }
   }
 
   // General objects
-  message UserGroup {
-    string name = 1;
-  }
-
   message Role {
-    string role = 1;
+    string name = 1;
   }
 
   message Grantee {
@@ -82,9 +74,8 @@ message Permissions {
       TransactionWrite tx_write = 22;
       ModifySchemaTypes modify_types = 23;
       ModifySchemaRoles modify_roles = 24;
-      GrantRoles grant_roles = 25;
+      ManageRoles grant_roles = 25;
 
-      SchemaDefinedRole has_role = 41;
     }
 
     message ManageUsers {}
@@ -103,12 +94,8 @@ message Permissions {
     message ModifySchemaRoles {
       Database database = 1;
     }
-    message GrantRoles {
+    message ManageRoles {
       Database database = 1;
-    }
-    message SchemaDefinedRole {
-      Database database = 1;
-      Role role = 2;
     }
   }
 }

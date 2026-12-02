@@ -65,3 +65,47 @@ message User {
         message Res {}
     }
 }
+
+message UserGroup {
+    string name = 1;
+
+    message ManageUserGroups {
+        message Req {
+            UserGroup group = 1;
+        }
+        message Res { }
+    }
+
+    message ManageUserGroupMembers {
+        message Req {
+            UserGroup group = 1;
+            User member = 2;
+        }
+        message Res { }
+    }
+
+    message ListUserGroups {
+        message Req {}
+        message Res {
+            repeated UserGroup user_group = 1;
+        }
+    }
+
+    message ListUserGroupMembership {
+        message Req {
+            User user = 1;
+        }
+        message Res {
+            repeated UserGroup user_group = 1;
+        }
+    }
+
+    message ListUserGroupMembers {
+        message Req {
+            UserGroup user_group = 1;
+        }
+        message Res {
+            repeated User user = 1;
+        }
+    }
+}

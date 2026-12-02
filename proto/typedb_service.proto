@@ -40,12 +40,23 @@ service TypeDB {
     rpc users_update (User.Update.Req) returns (User.Update.Res);
     rpc users_delete (User.Delete.Req) returns (User.Delete.Res);
 
+    rpc create_user_group(UserGroup.ManageUserGroups.Req) returns (UserGroup.ManageUserGroups.Res);
+    rpc delete_user_group(UserGroup.ManageUserGroups.Req) returns (UserGroup.ManageUserGroups.Res);
+
+    rpc add_user_group_member(UserGroup.ManageUserGroupMembers.Req) returns (UserGroup.ManageUserGroupMembers.Res);
+    rpc remove_user_group_member(UserGroup.ManageUserGroupMembers.Req) returns (UserGroup.ManageUserGroupMembers.Res);
+    rpc list_user_groups (UserGroup.ListUserGroups.Req) returns (UserGroup.ListUserGroups.Res);
+    rpc list_user_group_membership (UserGroup.ListUserGroupMembership.Req) returns (UserGroup.ListUserGroupMembership.Res);
+    rpc list_user_group_members (UserGroup.ListUserGroupMembers.Req) returns (UserGroup.ListUserGroupMembers.Res);
+
     // Permissions API
-    rpc grant (Permissions.GrantPermission.Req) returns (Permissions.GrantPermission.Res);
+    rpc grant_permission (Permissions.ManagePermissions.Req) returns (Permissions.ManagePermissions.Res);
+    rpc revoke_permission (Permissions.ManagePermissions.Req) returns (Permissions.ManagePermissions.Res);
     rpc list_permissions (Permissions.ListPermissions.Req) returns (Permissions.ListPermissions.Res);
-    rpc list_user_groups (Permissions.ListUserGroups.Req) returns (Permissions.ListUserGroups.Res);
-    rpc list_user_group_membership (Permissions.ListUserGroupMembership.Req) returns (Permissions.ListUserGroupMembership.Res);
-    rpc list_user_group_members (Permissions.ListUserGroupMembers.Req) returns (Permissions.ListUserGroupMembers.Res);
+
+    rpc grant_role (Permissions.ManageRoles.Req) returns (Permissions.ManageRoles.Res);
+    rpc revoke_role (Permissions.ManageRoles.Req) returns (Permissions.ManageRoles.Res);
+    rpc list_roles (Permissions.ListRoles.Req) returns (Permissions.ListRoles.Res);
 
     // Database Manager API
     rpc databases_get (DatabaseManager.Get.Req) returns (DatabaseManager.Get.Res);
