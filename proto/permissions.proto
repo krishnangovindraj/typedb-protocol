@@ -72,10 +72,9 @@ message Permissions {
 
       TransactionRead tx_read = 21;
       TransactionWrite tx_write = 22;
-      ModifySchemaTypes modify_types = 23;
-      ModifySchemaRoles modify_roles = 24;
-      ManageRoles grant_roles = 25;
-
+      SchemaTypes schema_types = 23;
+      SchemaRoles schema_roles = 24;
+      ManageRoles manage_roles = 25;
     }
 
     message ManageUsers {}
@@ -88,10 +87,10 @@ message Permissions {
     message TransactionWrite {
       Database database = 1;
     }
-    message ModifySchemaTypes {
+    message SchemaTypes {
       Database database = 1;
     }
-    message ModifySchemaRoles {
+    message SchemaRoles {
       Database database = 1;
     }
     message ManageRoles {
