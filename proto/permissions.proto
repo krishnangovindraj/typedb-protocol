@@ -66,9 +66,11 @@ message Permissions {
 
   message Permission {
     oneof permission {
-      ManageUsers manage_users = 1;
-      ManageDatabases manage_databases = 2;
-      ManagePermissions manage_permissions = 3;
+      SuperAdmin super_admin = 1;
+
+      ManageUsers manage_users = 11;
+      ManageDatabases manage_databases = 12;
+      ManagePermissions manage_permissions = 13;
 
       TransactionRead tx_read = 21;
       TransactionWrite tx_write = 22;
@@ -76,6 +78,7 @@ message Permissions {
       ManageRoles manage_roles = 24;
     }
 
+    message SuperAdmin {}
     message ManageUsers {}
     message ManageDatabases {}
     message ManagePermissions {}
