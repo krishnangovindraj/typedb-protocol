@@ -67,6 +67,7 @@ message Permissions {
   message Permission {
     oneof permission {
       SuperAdmin super_admin = 1;
+      CeAdmin ce_admin = 2;
 
       ManageUsers manage_users = 11;
       ManageDatabases manage_databases = 12;
@@ -79,6 +80,7 @@ message Permissions {
     }
 
     message SuperAdmin {}
+    message CeAdmin {}
     message ManageUsers {}
     message ManageDatabases {}
     message ManagePermissions {}
