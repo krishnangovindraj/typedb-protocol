@@ -73,10 +73,11 @@ message Permissions {
       ManageDatabases manage_databases = 12;
       ManagePermissions manage_permissions = 13;
 
-      TransactionRead tx_read = 21;
-      TransactionWrite tx_write = 22;
-      TransactionSchema tx_schema = 23;
-      ManageRoles manage_roles = 24;
+      DatabaseAdmin database_admin = 21;
+      TransactionRead tx_read = 22;
+      TransactionWrite tx_write = 23;
+      TransactionSchema tx_schema = 24;
+      ManageRoles manage_roles = 25;
     }
 
     message SuperAdmin {}
@@ -85,6 +86,9 @@ message Permissions {
     message ManageDatabases {}
     message ManagePermissions {}
 
+    message DatabaseAdmin {
+      Database database = 1;
+    }
     message TransactionRead {
       Database database = 1;
     }
